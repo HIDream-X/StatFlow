@@ -1,0 +1,37 @@
+# 构建产物、个人数据与本地配置
+/build/
+/out/
+**/__pycache__/
+*.pyc
+*.obj
+*.exe
+*.dll
+*.pdb
+*.zip
+*.statflow
+*.xlsx
+*.docx
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/
+.workbuddy/
+app/dist/*.html
+app/dist/*.csv
+app/dist/*.txt
+app/dist/core/*
+!app/dist/core/survey.csv
+!app/dist/core/verify.js
+app/tests/*.json
+app/tests/*.png
+app/tests/*.log
+# 仅保留编译依赖和许可证
+third_party/csv-parser/*
+!third_party/csv-parser/CMakeLists.txt
+!third_party/csv-parser/LICENSE
+!third_party/csv-parser/cmake/
+!third_party/csv-parser/src/
+!third_party/csv-parser/include/
+!third_party/csv-parser/third_party/
