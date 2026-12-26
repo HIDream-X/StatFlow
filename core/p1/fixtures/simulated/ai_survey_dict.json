@@ -1,0 +1,210 @@
+{
+  "schema_version": "statflow-v1",
+  "dictionary_version": "ai-survey-500-dict-v1",
+  "source": {
+    "csv": "ai_survey_500.csv",
+    "encoding": "utf-8",
+    "bom": "auto"
+  },
+  "record_id_column": "col01",
+  "columns": [
+    {
+      "column_id": "col01",
+      "ordinal": 1,
+      "name": "编号",
+      "label": "样本编号",
+      "type": "id_text",
+      "role": "record_id",
+      "preserve_leading_zeros": true,
+      "missing_tokens": []
+    },
+    {
+      "column_id": "col02",
+      "ordinal": 2,
+      "name": "年级",
+      "label": "年级",
+      "type": "single_choice",
+      "options": [
+        "大一",
+        "大二",
+        "大三",
+        "大四",
+        "研究生"
+      ],
+      "missing_tokens": [
+        ""
+      ]
+    },
+    {
+      "column_id": "col03",
+      "ordinal": 3,
+      "name": "常用工具",
+      "label": "常用 AI 工具",
+      "type": "multi_select",
+      "separator": "|",
+      "options": [
+        "ChatGPT",
+        "文心一言",
+        "豆包",
+        "Kimi",
+        "其他",
+        "无"
+      ],
+      "blank_is_missing": true,
+      "missing_tokens": [
+        ""
+      ]
+    },
+    {
+      "column_id": "col04",
+      "ordinal": 4,
+      "name": "使用频率",
+      "label": "AI 使用频率",
+      "type": "ordinal",
+      "scale": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reverse_scored": false,
+      "missing_tokens": [
+        ""
+      ]
+    },
+    {
+      "column_id": "col05",
+      "ordinal": 5,
+      "name": "依赖程度",
+      "label": "AI 依赖程度",
+      "type": "ordinal",
+      "scale": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reverse_scored": true,
+      "reverse_formula": "6 - raw",
+      "missing_tokens": [
+        ""
+      ]
+    },
+    {
+      "column_id": "col06",
+      "ordinal": 6,
+      "name": "付费意愿",
+      "label": "付费意愿",
+      "type": "ordinal",
+      "scale": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reverse_scored": false,
+      "missing_tokens": [
+        ""
+      ]
+    },
+    {
+      "column_id": "col07",
+      "ordinal": 7,
+      "name": "月付费金额",
+      "label": "月付费金额（元）",
+      "type": "numeric_integer",
+      "missing_tokens": [
+        ""
+      ]
+    },
+    {
+      "column_id": "col08",
+      "ordinal": 8,
+      "name": "建议",
+      "label": "开放建议",
+      "type": "text",
+      "missing_tokens": [
+        ""
+      ]
+    },
+    {
+      "column_id": "col09",
+      "ordinal": 9,
+      "name": "作答时长秒",
+      "label": "作答时长（秒）",
+      "type": "numeric_integer",
+      "missing_tokens": [
+        ""
+      ]
+    }
+  ],
+  "missing": {
+    "blank_is_missing": true,
+    "tokens": [
+      ""
+    ],
+    "note": "空白按漏答处理；跳答规则命中的空白记为 skipped"
+  },
+  "skip_rules": [
+    {
+      "rule_id": "SK_PAY_AMOUNT",
+      "name": "不付费者跳过月付费金额",
+      "when": {
+        "column_id": "col06",
+        "op": "eq",
+        "value": "1"
+      },
+      "affects": [
+        "col07"
+      ],
+      "expect": "missing",
+      "state_if_missing": "skipped",
+      "message": "付费意愿=1 时月付费金额应留空"
+    }
+  ],
+  "screening_rules": [
+    {
+      "rule_id": "R_TIME_SHORT",
+      "name": "作答时间过短",
+      "type": "threshold",
+      "column_id": "col09",
+      "op": "lt",
+      "value": 30,
+      "when_missing": "not_applicable",
+      "message": "作答时长少于 30 秒"
+    },
+    {
+      "rule_id": "R_AMOUNT_NEG",
+      "name": "金额为负",
+      "type": "threshold",
+      "column_id": "col07",
+      "op": "lt",
+      "value": 0,
+      "when_missing": "not_applicable",
+      "message": "月付费金额小于 0"
+    }
+  ],
+  "reliability": {
+    "scale_id": "scale_ai_attitude",
+    "label": "AI 态度三题量表",
+    "item_column_ids": [
+      "col04",
+      "col05",
+      "col06"
+    ],
+    "reverse_item_column_ids": [
+      "col05"
+    ],
+    "sample_rule": "complete_case",
+    "complete_case_required": true
+  },
+  "analysis_defaults": {
+    "excluded_record_policy": "manual_review_required",
+    "significance_alpha": 0.05,
+    "quantile_method": "type7_linear",
+    "variance": "sample_n_minus_1"
+  }
+}

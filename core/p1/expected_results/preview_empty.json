@@ -1,0 +1,80 @@
+{
+  "schema_version": "statflow-v1",
+  "operation": "preview",
+  "request_id": "p1_preview_empty",
+  "status": "ok",
+  "ok": true,
+  "result_kind": "preview",
+  "generated_at_utc": "2026-12-21T00:00:00Z",
+  "producer": {
+    "name": "statflow_ref.py",
+    "version": "reference-p1",
+    "role": "reference_not_product"
+  },
+  "request": {
+    "input": "fixtures/empty/header_only.csv",
+    "max_records": 20
+  },
+  "input": {
+    "file_sha256": "12c6d9651a2ff21405cb1a8b1df9f8fa2021a8171903a248e1eb00a52344c621",
+    "size_bytes": 21,
+    "encoding": "utf-8",
+    "bom_present": false,
+    "line_ending_detected": "lf"
+  },
+  "header": {
+    "columns": [
+      {
+        "column_id": "col01",
+        "ordinal": 1,
+        "name": "编号"
+      },
+      {
+        "column_id": "col02",
+        "ordinal": 2,
+        "name": "名称"
+      },
+      {
+        "column_id": "col03",
+        "ordinal": 3,
+        "name": "金额"
+      }
+    ],
+    "column_count": 3,
+    "duplicate_names": [],
+    "empty_names": []
+  },
+  "scan_complete": true,
+  "data_record_count_total": 0,
+  "records_shown": 0,
+  "records": [],
+  "type_hints": {
+    "col01": {
+      "suggested": "unknown_empty",
+      "reason": "预览范围内无非空值",
+      "observed_non_empty": 0,
+      "distinct_non_empty": 0
+    },
+    "col02": {
+      "suggested": "unknown_empty",
+      "reason": "预览范围内无非空值",
+      "observed_non_empty": 0,
+      "distinct_non_empty": 0
+    },
+    "col03": {
+      "suggested": "unknown_empty",
+      "reason": "预览范围内无非空值",
+      "observed_non_empty": 0,
+      "distinct_non_empty": 0
+    }
+  },
+  "type_hint_policy": "hint_only_requires_confirmation",
+  "warnings": [
+    {
+      "code": "W_NO_DATA_ROWS",
+      "message": "输入只有表头，没有数据记录",
+      "column_ids": []
+    }
+  ],
+  "error": null
+}

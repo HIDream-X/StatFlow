@@ -1,0 +1,53 @@
+{
+  "schema_version": "statflow-v1",
+  "operation": "trial",
+  "request_id": "p1_contract_trial_A_acceptance",
+  "contract_only": true,
+  "implementation_status": "pending_5.7a",
+  "status": "unsupported",
+  "ok": false,
+  "result_kind": "estimate",
+  "generated_at_utc": "2026-12-21T00:00:00Z",
+  "producer": {
+    "name": "P1 contract sample (not a executed product result)",
+    "version": "P1",
+    "role": "contract_only"
+  },
+  "request": {
+    "input": "fixtures/acceptance/acceptance.csv",
+    "engine": "A",
+    "max_records": 200
+  },
+  "engine": {
+    "engine_id": "A",
+    "name": "C++ 自编基础解析",
+    "config_id": "A_native_v1",
+    "mode": "native_stream"
+  },
+  "input": {
+    "file_sha256": "6db96c56ec3426fc09fa18237ce5c07419cee3973db2a0f417eecb9a9448b0d8",
+    "size_bytes": 206
+  },
+  "supported": false,
+  "records_requested": 200,
+  "records_read": 0,
+  "timing": null,
+  "error": {
+    "code": "E_ENGINE_UNSUPPORTED",
+    "message": "A 自编基础解析仅支持普通无引号字段；输入包含引号字段/字段内逗号/跨行，请改用 B～F",
+    "details": {
+      "reason": "quoted_or_multiline_field",
+      "first_offending_record_id": "rec_000002",
+      "first_offending_column_id": "col08",
+      "alternatives": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    }
+  },
+  "warnings": [],
+  "note": "试读结果是估计，不是全量测量；成功时也不进入正式性能排名或推荐"
+}

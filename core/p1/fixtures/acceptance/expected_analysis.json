@@ -1,0 +1,525 @@
+{
+  "schema_version": "statflow-v1",
+  "case_id": "acceptance_p1_v1",
+  "dictionary_version": "acceptance-dict-v1",
+  "source": {
+    "acceptance_csv_sha256": "6db96c56ec3426fc09fa18237ce5c07419cee3973db2a0f417eecb9a9448b0d8",
+    "acceptance_csv_bytes": 206,
+    "acceptance_plain_sha256": "100f6978b033f87cab9e56c7730a01fe6e5dac7e7b6d0166db2f3ba2dccc450e",
+    "acceptance_bom_sha256": "772f46a7dfe92f1a8930583d6ffab1f87b9e09e3ed76f225010c212ce40e6b06"
+  },
+  "preview": {
+    "logical_records": 5,
+    "columns": 8,
+    "column_ids": [
+      "col01",
+      "col02",
+      "col03",
+      "col04",
+      "col05",
+      "col06",
+      "col07",
+      "col08"
+    ],
+    "record_ids": [
+      "rec_000001",
+      "rec_000002",
+      "rec_000003",
+      "rec_000004",
+      "rec_000005"
+    ],
+    "questionnaire_ids_text": [
+      "001",
+      "002",
+      "003",
+      "004",
+      "005"
+    ],
+    "raw_field_checks": {
+      "rec_000002_col08": "含,逗号",
+      "rec_000003_col08": "跨行\n回答",
+      "rec_000004_col04_is_empty": true,
+      "rec_000004_col08": "他说\"好\"",
+      "rec_000001_col04": "A|B",
+      "leading_zero_preserved": true
+    },
+    "plain_version": {
+      "logical_records": 5,
+      "note": "普通版无任何引号/字段内逗号/跨行，A～F 均可读；001～007 列分析值与 acceptance.csv 完全相同，仅 col08 备注文本改为单行无逗号文本"
+    }
+  },
+  "screening": {
+    "rules": [
+      "R_TIME_SHORT",
+      "R_AMOUNT_NEG"
+    ],
+    "rule_hits": {
+      "R_TIME_SHORT": [
+        "005"
+      ],
+      "R_AMOUNT_NEG": [
+        "005"
+      ]
+    },
+    "hit_records_distinct": [
+      "005"
+    ],
+    "pending_review_count": 1,
+    "states": {
+      "before_review": {
+        "total": 5,
+        "active": 5,
+        "excluded": 0,
+        "pending_review": 1
+      },
+      "after_manual_exclude_005": {
+        "total": 5,
+        "active": 4,
+        "excluded": 1,
+        "pending_review": 0,
+        "excluded_ids": [
+          "005"
+        ]
+      },
+      "after_undo": {
+        "total": 5,
+        "active": 5,
+        "excluded": 0,
+        "pending_review": 1,
+        "excluded_ids": []
+      }
+    },
+    "note": "同一问卷命中两项规则按记录 ID 去重，待复核人数只计 1；原始答卷不改写，排除/撤销为复核状态"
+  },
+  "valid_after_exclude_ids": [
+    "001",
+    "002",
+    "003",
+    "004"
+  ],
+  "descriptive": {
+    "金额": {
+      "column_id": "col03",
+      "n": 4,
+      "missing": 0,
+      "mean": 25.0,
+      "sample_variance": 166.66666666666666,
+      "sample_variance_exact": "500/3",
+      "sample_sd": 12.909944487358056,
+      "min": 10,
+      "max": 40,
+      "median": 25.0,
+      "q1": 17.5,
+      "q3": 32.5,
+      "quantile_method": "type7_linear",
+      "variance": "sample_n_minus_1"
+    }
+  },
+  "reverse_scoring": {
+    "col06": {
+      "formula": "6 - raw",
+      "reverse_item_ids": [
+        "col06"
+      ],
+      "values": {
+        "001": {
+          "raw": 5,
+          "reverse": 1
+        },
+        "002": {
+          "raw": 4,
+          "reverse": 2
+        },
+        "003": {
+          "raw": 3,
+          "reverse": 3
+        },
+        "004": {
+          "raw": 2,
+          "reverse": 4
+        }
+      },
+      "note": "缺失值不参与反向计算"
+    }
+  },
+  "multi_select": {
+    "col04": {
+      "separator": "|",
+      "valid_respondents_answered": 3,
+      "missing_respondents": 1,
+      "answered_ids": [
+        "001",
+        "002",
+        "003"
+      ],
+      "missing_ids": [
+        "004"
+      ],
+      "total_selections": 4,
+      "options": {
+        "A": {
+          "selected_by": 2,
+          "ids": [
+            "001",
+            "002"
+          ],
+          "case_percent": 66.66666666666667,
+          "response_percent": 50.0
+        },
+        "B": {
+          "selected_by": 2,
+          "ids": [
+            "001",
+            "003"
+          ],
+          "case_percent": 66.66666666666667,
+          "response_percent": 50.0
+        },
+        "C": {
+          "selected_by": 0,
+          "ids": [],
+          "case_percent": 0.0,
+          "response_percent": 0.0
+        },
+        "D": {
+          "selected_by": 0,
+          "ids": [],
+          "case_percent": 0.0,
+          "response_percent": 0.0
+        }
+      },
+      "denominator_rules": {
+        "case_percent": "选中人数 / 有效填答人数=3",
+        "response_percent": "选中次数 / 总选择次数=4"
+      },
+      "note": "空白按漏答处理，不计入分母；个案百分比之和可超过 100%"
+    }
+  },
+  "reliability_alpha": {
+    "formula": "alpha = k/(k-1) * (1 - sum(item_variance_i)/total_variance); sample variance n-1",
+    "acceptance": {
+      "k": 3,
+      "n": 4,
+      "sample_rule": "complete_case_fixed",
+      "item_column_ids": [
+        "col05",
+        "col06",
+        "col07"
+      ],
+      "reverse_item_ids": [
+        "col06"
+      ],
+      "item_scores_after_reverse": {
+        "col05": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "col06": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "col07": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "item_variances": [
+        1.6666666666666667,
+        1.6666666666666667,
+        1.6666666666666667
+      ],
+      "total_scores": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "total_variance": 15.0,
+      "alpha": 1.0,
+      "alpha_exact": "1",
+      "deleted_item_alpha": {
+        "drop_col05": 1.0,
+        "drop_col06": 1.0,
+        "drop_col07": 1.0
+      },
+      "note": "完美相关仅用于验算；α 不证明效度"
+    },
+    "nonperfect_case": {
+      "fixture": "fixtures/boundaries/alpha_nonperfect.csv",
+      "item_scores": {
+        "col05": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "col06": [
+          2,
+          2,
+          3,
+          5
+        ],
+        "col07": [
+          1,
+          3,
+          4,
+          4
+        ]
+      },
+      "k": 3,
+      "n": 4,
+      "item_variances": [
+        1.6666666666666667,
+        2.0,
+        2.0
+      ],
+      "total_variance": 15.0,
+      "alpha": 0.9333333333333333,
+      "alpha_exact": "14/15",
+      "deleted_item_alpha": {
+        "drop_col05": 0.8,
+        "drop_col06": 0.9523809523809523,
+        "drop_col07": 0.9523809523809523
+      }
+    },
+    "boundaries": {
+      "constant_scale": {
+        "fixture": "fixtures/boundaries/alpha_constant.csv",
+        "k": 3,
+        "n": 4,
+        "total_variance": 0.0,
+        "alpha": null,
+        "status": "not_computable",
+        "reason_code": "TOTAL_VARIANCE_ZERO",
+        "note": "总分方差为零，alpha 分母为零"
+      },
+      "one_item": {
+        "fixture": "fixtures/boundaries/alpha_one_item.csv",
+        "k": 1,
+        "status": "not_computable",
+        "reason_code": "TOO_FEW_ITEMS",
+        "note": "题项数少于 2"
+      },
+      "insufficient_samples": {
+        "fixture": "fixtures/boundaries/alpha_insufficient.csv",
+        "n": 1,
+        "status": "not_computable",
+        "reason_code": "INSUFFICIENT_SAMPLES",
+        "note": "有效样本少于 2"
+      },
+      "missing_item": {
+        "fixture": "fixtures/boundaries/alpha_missing_item.csv",
+        "k": 3,
+        "n_in_file": 4,
+        "n_used": 3,
+        "n_excluded_missing": 1,
+        "used_record_ids": [
+          "rec_000001",
+          "rec_000002",
+          "rec_000003"
+        ],
+        "item_variances": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "total_variance": 9.0,
+        "alpha": 1.0,
+        "deleted_item_alpha": {
+          "drop_col05": 1.0,
+          "drop_col06": 1.0,
+          "drop_col07": 1.0
+        },
+        "note": "默认完整样本固定：缺任一题者不进入 α 样本；删题不改变样本"
+      }
+    }
+  },
+  "chi_square": {
+    "method": "pearson_chi_square_no_continuity_correction",
+    "formula": "chi2 = sum((O-E)^2/E); df=(R-1)(C-1); right-tail p via validated library; alpha=0.05",
+    "case_100": {
+      "fixture": "fixtures/boundaries/chi_square_100.csv",
+      "dictionary": "fixtures/boundaries/chi_square_dict.json",
+      "rows": [
+        "X",
+        "Y"
+      ],
+      "cols": [
+        "愿意",
+        "不愿意"
+      ],
+      "table_rows": "分组",
+      "table_cols": "付费意愿",
+      "observed": [
+        [
+          30,
+          20
+        ],
+        [
+          20,
+          30
+        ]
+      ],
+      "row_totals": [
+        50,
+        50
+      ],
+      "col_totals": [
+        50,
+        50
+      ],
+      "n": 100,
+      "expected": [
+        [
+          25.0,
+          25.0
+        ],
+        [
+          25.0,
+          25.0
+        ]
+      ],
+      "chi2": 4.0,
+      "df": 1,
+      "p_value": 0.045500263896358396,
+      "alpha": 0.05,
+      "reject_h0_at_0.05": true,
+      "row_percent": [
+        [
+          60.0,
+          40.0
+        ],
+        [
+          40.0,
+          60.0
+        ]
+      ],
+      "col_percent": [
+        [
+          60.0,
+          40.0
+        ],
+        [
+          40.0,
+          60.0
+        ]
+      ],
+      "warnings": [],
+      "small_expected": false,
+      "note": "独立构造数据，仅用于检验算法，不得用于声称真实关联"
+    },
+    "case_sparse": {
+      "fixture": "fixtures/boundaries/chi_square_sparse.csv",
+      "dictionary": "fixtures/boundaries/chi_square_dict.json",
+      "observed": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          14
+        ]
+      ],
+      "row_totals": [
+        3,
+        17
+      ],
+      "col_totals": [
+        4,
+        16
+      ],
+      "n": 20,
+      "expected": [
+        [
+          0.6,
+          2.4
+        ],
+        [
+          3.4,
+          13.6
+        ]
+      ],
+      "chi2": 0.39215686274509803,
+      "df": 1,
+      "p_value": 0.531167836546014,
+      "alpha": 0.05,
+      "reject_h0_at_0.05": false,
+      "expected_lt_5_cells": 4,
+      "expected_lt_1_cells": 1,
+      "warnings": [
+        "W_SMALL_EXPECTED",
+        "W_EXPECTED_LT_1"
+      ],
+      "note": "条件不足仍保留表格并提示；p 值仅作近似参考"
+    },
+    "case_zero_margin": {
+      "fixture": "fixtures/boundaries/chi_square_zero_margin.csv",
+      "dictionary": "fixtures/boundaries/chi_square_dict.json",
+      "rows": [
+        "X",
+        "Y"
+      ],
+      "cols": [
+        "愿意",
+        "不愿意"
+      ],
+      "observed": [
+        [
+          30,
+          20
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "row_totals": [
+        50,
+        0
+      ],
+      "col_totals": [
+        30,
+        20
+      ],
+      "status": "not_computable",
+      "reason_code": "ZERO_MARGINAL",
+      "note": "字典声明了 Y 但无观测，列联表保留全零行；不计算期望频数/卡方/p"
+    }
+  },
+  "value_state_contract": {
+    "states": [
+      "answered",
+      "missing",
+      "skipped",
+      "not_selected"
+    ],
+    "zero_value_rule": "数字 0 是有效值（state=answered, is_zero=true），不是缺失",
+    "skipped_rule": "跳答规则命中且字段为空 → state=skipped；不按漏答扣分/分母；空白在原记录保留",
+    "not_selected_rule": "多选未勾选的选项 state=not_selected，计入响应分母但不计入选中人数",
+    "missing_rule": "非跳答空字段/缺失标记 → state=missing，按字典 blank_is_missing 处理"
+  },
+  "html_escape_contract": {
+    "fixture": "fixtures/boundaries/html_label_case.csv",
+    "dictionary": "fixtures/boundaries/html_label_dict.json",
+    "expected": {
+      "labels_must_be_escaped": [
+        "&lt;script&gt;alert(&#x27;x&#x27;)&lt;/script&gt;",
+        "A &amp; &lt;b&gt;推荐&lt;/b&gt;"
+      ],
+      "raw_substrings_forbidden_in_html_report": [
+        "<script>alert",
+        "<b>推荐</b>",
+        "<img src=x onerror="
+      ],
+      "open_text_default_hidden": true,
+      "note": "题目/选项标签与表格文本一律普通文本安全呈现；开放回答默认不进入报告"
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schema_version": "statflow-v1",
+  "operation": "preview",
+  "request_id": "p1_preview_duplicate_warning",
+  "status": "ok",
+  "ok": true,
+  "result_kind": "preview",
+  "generated_at_utc": "2026-12-21T00:00:00Z",
+  "producer": {
+    "name": "statflow_ref.py",
+    "version": "reference-p1",
+    "role": "reference_not_product"
+  },
+  "request": {
+    "input": "fixtures/boundaries/duplicate_columns.csv",
+    "max_records": 20
+  },
+  "input": {
+    "file_sha256": "a01084bc7b5ebb41560556e38ec1ad9d481647fbd0958aff3d33ebbaa5ed1b7b",
+    "size_bytes": 57,
+    "encoding": "utf-8",
+    "bom_present": false,
+    "line_ending_detected": "lf"
+  },
+  "header": {
+    "columns": [
+      {
+        "column_id": "col01",
+        "ordinal": 1,
+        "name": "编号"
+      },
+      {
+        "column_id": "col02",
+        "ordinal": 2,
+        "name": "得分"
+      },
+      {
+        "column_id": "col03",
+        "ordinal": 3,
+        "name": "得分"
+      },
+      {
+        "column_id": "col04",
+        "ordinal": 4,
+        "name": "备注"
+      }
+    ],
+    "column_count": 4,
+    "duplicate_names": [
+      "得分"
+    ],
+    "empty_names": []
+  },
+  "scan_complete": true,
+  "data_record_count_total": 2,
+  "records_shown": 2,
+  "records": [
+    {
+      "record_id": "rec_000001",
+      "logical_index": 1,
+      "fields": [
+        {
+          "column_id": "col01",
+          "name": "编号",
+          "raw": "001",
+          "is_empty": false
+        },
+        {
+          "column_id": "col02",
+          "name": "得分",
+          "raw": "4",
+          "is_empty": false
+        },
+        {
+          "column_id": "col03",
+          "name": "得分",
+          "raw": "5",
+          "is_empty": false
+        },
+        {
+          "column_id": "col04",
+          "name": "备注",
+          "raw": "正常",
+          "is_empty": false
+        }
+      ]
+    },
+    {
+      "record_id": "rec_000002",
+      "logical_index": 2,
+      "fields": [
+        {
+          "column_id": "col01",
+          "name": "编号",
+          "raw": "002",
+          "is_empty": false
+        },
+        {
+          "column_id": "col02",
+          "name": "得分",
+          "raw": "",
+          "is_empty": true
+        },
+        {
+          "column_id": "col03",
+          "name": "得分",
+          "raw": "3",
+          "is_empty": false
+        },
+        {
+          "column_id": "col04",
+          "name": "备注",
+          "raw": "空值",
+          "is_empty": false
+        }
+      ]
+    }
+  ],
+  "type_hints": {
+    "col01": {
+      "suggested": "code_text_preserve_leading_zeros",
+      "reason": "存在带前导零的数字文本，必须按文本保留",
+      "observed_non_empty": 2,
+      "distinct_non_empty": 2
+    },
+    "col02": {
+      "suggested": "numeric_integer_text",
+      "reason": "全部非空值为十进制整数文本",
+      "observed_non_empty": 1,
+      "distinct_non_empty": 1
+    },
+    "col03": {
+      "suggested": "ordinal_1_5_hint",
+      "reason": "取值仅在 1..5，可能是量表题；不得未经确认求均值",
+      "observed_non_empty": 2,
+      "distinct_non_empty": 2
+    },
+    "col04": {
+      "suggested": "text_hint",
+      "reason": "自由文本或混合格式",
+      "observed_non_empty": 2,
+      "distinct_non_empty": 2
+    }
+  },
+  "type_hint_policy": "hint_only_requires_confirmation",
+  "warnings": [
+    {
+      "code": "W_DUPLICATE_COLUMN",
+      "duplicate_names": [
+        "得分"
+      ],
+      "column_ids": [
+        "col02",
+        "col03"
+      ],
+      "message": "存在重复列名；按列 ID 区分，不自动改名"
+    }
+  ],
+  "error": null
+}

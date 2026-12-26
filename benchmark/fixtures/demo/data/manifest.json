@@ -1,0 +1,204 @@
+{
+  "schema_version": "csvbench-v1",
+  "sample_only": true,
+  "datasets": [
+    {
+      "dataset_id": "sample_plain_simple",
+      "sample_only": true,
+      "data_type": "plain",
+      "fixture_purpose": "positive_plain_success",
+      "path": "sample_plain_simple.csv",
+      "encoding": "UTF-8",
+      "bom": false,
+      "delimiter": ",",
+      "quote": "\"",
+      "line_ending": "LF",
+      "header": [
+        "id",
+        "name",
+        "region",
+        "amount",
+        "note"
+      ],
+      "generator_version": "manual-sample",
+      "seed": null,
+      "params": {
+        "source": "任务书三行小样（note 为 x/y/z；仅普通字段，A 应成功）"
+      },
+      "row_count": 3,
+      "column_count": 5,
+      "file_size_bytes": 67,
+      "file_sha256": "0a9c6df455e808b1202489c5dde59e24fae6bd5f3006a99afa96655088730a06",
+      "standard_answer": {
+        "row_count": 3,
+        "column_count": 5,
+        "sum": 15,
+        "min": -2,
+        "max": 12,
+        "mean": 5.0,
+        "content_sha256": "32592ff14daf026f8b84fab7a9b98ef1a272a33f5dace6c8170ecb5a92153229"
+      }
+    },
+    {
+      "dataset_id": "sample_plain_special",
+      "sample_only": true,
+      "data_type": "multiline",
+      "fixture_purpose": "positive_quoted_multiline",
+      "path": "sample_plain_special.csv",
+      "encoding": "UTF-8",
+      "bom": false,
+      "delimiter": ",",
+      "quote": "\"",
+      "line_ending": "LF",
+      "header": [
+        "id",
+        "name",
+        "region",
+        "amount",
+        "note"
+      ],
+      "generator_version": "manual-sample",
+      "seed": null,
+      "params": {
+        "source": "任务书原样三行小样（引号内逗号、跨行、转义双引号；A 应 unsupported）"
+      },
+      "row_count": 3,
+      "column_count": 5,
+      "file_size_bytes": 101,
+      "file_sha256": "8f29d237135a24b33afdde078cc3873deb766ade0abd1a76c981e434c2e322b1",
+      "standard_answer": {
+        "row_count": 3,
+        "column_count": 5,
+        "sum": 15,
+        "min": -2,
+        "max": 12,
+        "mean": 5.0,
+        "content_sha256": "2bf7c12a496ae7eb63b0d25c2738fb3a317fdf7c3b5815f51ada23a385316cb5"
+      }
+    },
+    {
+      "dataset_id": "sample_header_only",
+      "sample_only": true,
+      "data_type": "plain",
+      "fixture_purpose": "empty_table_header_only",
+      "path": "sample_header_only.csv",
+      "encoding": "UTF-8",
+      "bom": false,
+      "delimiter": ",",
+      "quote": "\"",
+      "line_ending": "LF",
+      "header": [
+        "id",
+        "name",
+        "region",
+        "amount",
+        "note"
+      ],
+      "generator_version": "manual-sample",
+      "seed": null,
+      "params": {
+        "source": "仅表头；row_count=0,sum=0,min/max/mean 为 null"
+      },
+      "row_count": 0,
+      "column_count": 5,
+      "file_size_bytes": 27,
+      "file_sha256": "f5a1c7b0622e207c10f4e46edbc7be1b540836705e730976cfca68d3299c72d6",
+      "standard_answer": {
+        "row_count": 0,
+        "column_count": 5,
+        "sum": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "dataset_id": "sample_corrupt_bad_integer",
+      "sample_only": true,
+      "data_type": "plain",
+      "fixture_purpose": "corrupt_bad_integer",
+      "path": "../invalid/sample_corrupt_bad_integer.csv",
+      "encoding": "UTF-8",
+      "bom": false,
+      "delimiter": ",",
+      "quote": "\"",
+      "line_ending": "LF",
+      "header": [
+        "id",
+        "name",
+        "region",
+        "amount",
+        "note"
+      ],
+      "generator_version": "manual-sample",
+      "seed": null,
+      "params": {
+        "source": "amount=abc 非法整数"
+      },
+      "row_count": null,
+      "column_count": null,
+      "file_size_bytes": 68,
+      "file_sha256": "0ed33a429443496e917ff1e667e50c63f718cde201c16c8f9f0b648543ee5b2e",
+      "standard_answer": null
+    },
+    {
+      "dataset_id": "sample_corrupt_unclosed_quote",
+      "sample_only": true,
+      "data_type": "quoted",
+      "fixture_purpose": "corrupt_unclosed_quote",
+      "path": "../invalid/sample_corrupt_unclosed_quote.csv",
+      "encoding": "UTF-8",
+      "bom": false,
+      "delimiter": ",",
+      "quote": "\"",
+      "line_ending": "LF",
+      "header": [
+        "id",
+        "name",
+        "region",
+        "amount",
+        "note"
+      ],
+      "generator_version": "manual-sample",
+      "seed": null,
+      "params": {
+        "source": "引号未闭合"
+      },
+      "row_count": null,
+      "column_count": null,
+      "file_size_bytes": 61,
+      "file_sha256": "73ce10c68595b680eac0518bb6342868246c7d3103e98e54177c40bc19cb890c",
+      "standard_answer": null
+    },
+    {
+      "dataset_id": "sample_corrupt_wrong_columns",
+      "sample_only": true,
+      "data_type": "plain",
+      "fixture_purpose": "corrupt_wrong_columns",
+      "path": "../invalid/sample_corrupt_wrong_columns.csv",
+      "encoding": "UTF-8",
+      "bom": false,
+      "delimiter": ",",
+      "quote": "\"",
+      "line_ending": "LF",
+      "header": [
+        "id",
+        "name",
+        "region",
+        "amount",
+        "note"
+      ],
+      "generator_version": "manual-sample",
+      "seed": null,
+      "params": {
+        "source": "数据行列数不是 5"
+      },
+      "row_count": null,
+      "column_count": null,
+      "file_size_bytes": 53,
+      "file_sha256": "b2d257a7077e7cdae41031ea37c8106c54abb06a25d271de960319dba2e7972e",
+      "standard_answer": null
+    }
+  ]
+}

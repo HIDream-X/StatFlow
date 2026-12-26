@@ -1,0 +1,38 @@
+{
+ swap(1);go(7);$('method').selectedIndex=1;run()
+ let m=latestLink.matrix.map(r=>r.slice())
+ plotAnalysis();assert.equal($('metric').selectedIndex,1);plot()
+ assert.deepStrictEqual(plotted.slice(1).map(r=>r.slice(1)),m)
+ go(7);$('method').selectedIndex=2;run();assert(latestLink&&latestLink.metric===2)
+ plotAnalysis();plot();assert.equal(plotted[0][0],'Kendall τ-b')
+ go(10);let expected=tr(projection.fields.slice(0,2).map(x=>x[1]));plotAnalysis();plot();assert.deepStrictEqual(plotted.slice(1),expected)
+ go(23);let scores=projection.fields[0][1].slice();plotAnalysis();plot();assert.deepStrictEqual(sourceLink.points.map(a=>a[0]),scores);assert(plotNote.includes('AUC'))
+ go(18);preset(0);registerScale();scoreScale();assert.equal(study.scales.length,1)
+ let s=metadata.at(-1).formula;assert(s&&s.reverse.length===1);let expectedScore=D[0].at(-1)
+ D[0][38]='';renewScore(38);assert.equal(D[0][38],expectedScore)
+ console.log('PASS linked Spearman, Kendall, multiple regression residuals, ROC scores and derived scores')
+ init([['编号','值','性别'],...['2','1','1','2','2','2','3','3','4','5','45','45'].map((x,i)=>[String(i).padStart(3,'0'),x,i%2?'女':'男'])],'工作表甲',false);newSession('import');go(20)
+ addPlotField(1);assert.equal($('chartType').selectedIndex,5);assert.equal(plotted[1].at(-1),2)
+ assert.deepEqual(hits[0].ids,[10,11]);selectHits([hits[0]],false);markHits();assert.equal(reviewCases().length,2)
+ filterHits(false);assert.equal(excluded.size,2);rollback(undoList,redoList);assert.equal(excluded.size,0)
+ go(20);setKind(5);$('plotX').value='1';smartPlot();$('iqrRule').selectedIndex=2;plot();assert.equal(plotted[1].at(-1),0)
+ for(let i=0;i<looks.length;i++){paintTheme(i);assert(plot().includes(presetColors(i)[0]))}
+ setKind(1);$('binCount').value='5';plot();assert.equal(plotted.length,6)
+ $('binCount').value='25';plot();assert.equal(plotted.length,26)
+ assert.equal(hits.reduce((sum,item)=>sum+item.ids.length,0),12)
+ for(let id of plotIds)assert($(id),'missing chart field '+id)
+ for(let attr of ($('stylePanel').innerHTML+$('out').innerHTML).matchAll(/on(?:click|change|blur)="([^"]*)"/g))new Function(attr[1])
+ saveChart();$('figTitle').value='样本快照';storeFigure(true);assert(figures[0].svg.includes('</svg>'));recall(0);dismiss()
+ saveChart();$('figTitle').value='可重算';storeFigure(false);assert(!figures[1].svg)
+ figureExport();assert($('modal').innerHTML.includes('TIFF'));dismiss()
+
+ go(1);attachSheet([['编号','状态'],['001','合格'],['002','待定']],'工作表乙');assert.equal(book.length,1)
+ switchSheet(0);assert.equal(D.length,12);sheetTools();$('fromSheet').value='0';$('rightKey').value='0';combineSheet(false);assert.equal(D[1][3],'合格');assert.equal(D[2][3],'待定');assert.equal(D[5][3],'')
+ let payload=encodeSession();openProject(JSON.parse(payload));switchSheet(1);assert.equal(name,'工作表乙');switchSheet(0);assert.equal(D[2][3],'待定')
+ let before=encodeSession();let damaged=JSON.parse(before);damaged.study.rows[0]=damaged.study.rows[1];assert.throws(()=>openProject(damaged));assert.equal(before,encodeSession())
+ console.log('PASS shared outliers, review, filter undo, manual locking, themes, bins, join and workbook roundtrip')
+ let u=[1,4,2,5,5,6,6,5,1,4,6,5,6,8,7,5,9,3,9,6],v=[6,4,5,1,2,4,5,7,2,5,4,1,9,4,5,3,2,6,3,4],w=[1,3,2,5,4,5,6,4,7,2,6,5,5,7,3,2,1,8,4,1]
+ let tiff=Array.from(tiffImage(2,1,600,[11,22,33,255,44,55,66,255]));let rows=tr([u,v,w]),stats4={tiff,rows,tau:tauTest(u,v),fisher:fisher22([[1,9],[11,3]]),mw:rankSum4(u,v),signed:signed4(u.map((x,i)=>x-v[i])),path:boot4(rows,500,2026),conf:conf(),mod:linear4(v,[u,w,u.map((t,i)=>w[i]*t)]),hier:linear4(v,[u,w])}
+ fs.writeFileSync(path.join(__dirname,'four.json'),JSON.stringify(stats4))
+ console.log('PASS reproducible calculation fixtures for independent verification')
+}

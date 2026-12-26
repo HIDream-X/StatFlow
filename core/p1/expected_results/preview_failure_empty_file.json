@@ -1,0 +1,27 @@
+{
+  "schema_version": "statflow-v1",
+  "operation": "preview",
+  "request_id": "p1_preview_failure_empty_file",
+  "status": "failed",
+  "ok": false,
+  "result_kind": "preview",
+  "generated_at_utc": "2026-12-21T00:00:00Z",
+  "producer": {
+    "name": "statflow_ref.py",
+    "version": "reference-p1",
+    "role": "reference_not_product"
+  },
+  "request": {
+    "input": "fixtures/invalid/empty_file.csv",
+    "max_records": 20
+  },
+  "warnings": [],
+  "error": {
+    "code": "E_EMPTY_INPUT",
+    "message": "输入为空文件（无表头）",
+    "details": {
+      "size_bytes": 0
+    },
+    "hint": "检查输入 CSV 的引号转义（字段内双引号写成两个双引号）、换行与列数"
+  }
+}

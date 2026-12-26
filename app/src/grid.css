@@ -1,0 +1,44 @@
+body:has(#viewport) article{max-width:none;padding:12px 18px}
+.tools{gap:6px;margin:8px 0;font-size:13px}.tools button,.tools select,#gridDialog button{padding:5px 10px}.tools select{max-width:155px}.tools b,#gridPick{color:#08796d}
+#viewport{position:relative;isolation:isolate;overflow:auto;height:max(310px,calc(100vh - 355px));background:white;border:1px solid #ccdce1;border-radius:8px;outline-color:var(--mint);user-select:none}
+#viewport table{table-layout:fixed;border-collapse:separate;border-spacing:0;text-align:left;font-size:13px}
+#viewport th,#viewport td{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:5px 9px;height:34px;border-right:1px solid #e0e8ec}
+#viewport th{padding:0;position:sticky;top:0;z-index:2;background:#e5eef2}
+#viewport th:first-child,#viewport td:first-child{position:sticky;left:0;background:#eef3f6;text-align:center;color:#55717f;z-index:1}
+#viewport th:first-child{z-index:3}
+#viewport th button{width:100%;background:none;border:none;border-radius:0;display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;padding:9px 10px}
+#viewport th button:hover{background:#d2eee6;color:#085f58}
+#viewport th.filtered button{background:#08796d;color:white}
+#viewport th span{overflow:hidden;text-overflow:ellipsis;flex:1}
+#viewport th i{position:absolute;right:0;top:0;height:100%;width:6px;cursor:col-resize}
+#viewport th i:hover{background:#26bb9e}
+#viewport td.chosen{background:#cdf2e7;box-shadow:inset 0 0 0 1px #52af98}
+#gridDialog{width:min(392px,95vw);max-height:90vh;overflow:auto;color:#153a45;box-shadow:0 12px 42px #152d4933;border:1px solid #d2dfe5;border-radius:12px;padding:16px}
+#gridDialog::backdrop{background:#13344321}
+#gridDialog h2{overflow-wrap:anywhere;font-size:15px;margin-bottom:8px}
+#gridDialog .row{gap:6px;margin:6px 0}
+#gridDialog textarea,#gridDialog input:not([type=checkbox]),#gridDialog select{width:100%;margin:4px 0}
+#gridDialog textarea{padding:8px;border:1px solid #bfced9;border-radius:6px;font:inherit}
+#gridDialog #gridOp{width:120px}
+#gridDialog .foot{justify-content:flex-end;position:sticky;bottom:-16px;background:white;padding:10px 0;margin:0}
+#gridList,.toolVars{max-height:min(30vh,300px);overflow:auto;border-block:1px solid #dce6ea;padding:5px}
+#gridList label,.toolVars label{display:flex;padding:4px;margin:0;overflow-wrap:anywhere}
+#gridList label:hover,.toolVars label:hover{background:#eef6f4}
+#gridList small{margin-left:auto}#gridDialog input[type=checkbox]{flex:none}
+#gridCount{font-size:12px;color:#657884}#gridError{color:#a14021}
+
+.algoHead,.algo summary{display:flex;align-items:center;gap:10px;font-weight:600;padding:12px 9px;color:#33434c}
+.algoHead{font-size:16px;justify-content:space-between;border-bottom:1px solid #e7edef;padding-top:2px;margin-bottom:6px}
+.algoHead button{padding:3px;margin:0;width:auto;display:flex}
+#nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#methodSearch{width:100%}.algo{margin:0}.algo summary{list-style:none;border-radius:7px;cursor:pointer}
+.algo summary:after{content:"";margin-left:auto;border:5px solid transparent;border-left:6px solid #96a5ac}
+.algo[open] summary:after{transform:rotate(90deg) translateX(3px)}
+.algo summary:hover,.algo[open] summary{color:#08796d;background:#f3f9f8}
+.algo button{padding:7px 6px 7px 32px;font-size:13px}
+
+
+.cellEntry{position:fixed;z-index:50;resize:vertical;max-width:none;border:2px solid #1766dc;padding:4px 8px;line-height:22px;outline:none}
+#viewport th .letter{color:#305886;padding:3px 5px;cursor:s-resize}
+#viewport th .letter:hover{color:white;background:#1766dc}
+#viewport tbody td:first-child{cursor:e-resize}

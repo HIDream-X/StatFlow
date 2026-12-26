@@ -1,0 +1,153 @@
+{
+  "schema_version": "statflow-v1",
+  "operation": "list-engines",
+  "request_id": "p1_contract_list_engines_acceptance",
+  "contract_only": true,
+  "implementation_status": "pending_5.7a",
+  "generated_at_utc": "2026-12-21T00:00:00Z",
+  "producer": {
+    "name": "P1 contract sample (not a executed product result)",
+    "version": "P1",
+    "role": "contract_only"
+  },
+  "request": {
+    "input": "fixtures/acceptance/acceptance.csv",
+    "input_kind": "acceptance_with_quoted_and_multiline_fields"
+  },
+  "input": {
+    "file_sha256": "6db96c56ec3426fc09fa18237ce5c07419cee3973db2a0f417eecb9a9448b0d8",
+    "size_bytes": 206
+  },
+  "engines": [
+    {
+      "engine_id": "A",
+      "name": "C++ 自编基础解析",
+      "default_config_id": "A_native_v1",
+      "mode": "native_stream",
+      "capabilities": {
+        "quoted_fields": false,
+        "embedded_newline": false,
+        "embedded_comma_in_quotes": false,
+        "utf8_bom": false,
+        "preserves_raw_text": true
+      },
+      "declared_unsupported": [
+        "引号字段",
+        "字段内逗号",
+        "跨行字段",
+        "UTF-8 BOM 输入"
+      ]
+    },
+    {
+      "engine_id": "B",
+      "name": "C++ csv-parser 同步读取",
+      "default_config_id": "B_sync_csvparser_v5.10.1",
+      "mode": "sync",
+      "capabilities": {
+        "quoted_fields": true,
+        "embedded_newline": true,
+        "embedded_comma_in_quotes": true,
+        "utf8_bom": true,
+        "preserves_raw_text": true
+      },
+      "declared_unsupported": []
+    },
+    {
+      "engine_id": "C",
+      "name": "C++ csv-parser 并行配置（固定总缓冲 20 MB）",
+      "default_config_id": "C_par2_buf20m_csvparser_v5.10.1",
+      "mode": "parallel_fixed",
+      "capabilities": {
+        "quoted_fields": true,
+        "embedded_newline": true,
+        "embedded_comma_in_quotes": true,
+        "utf8_bom": true,
+        "preserves_raw_text": true
+      },
+      "declared_unsupported": []
+    },
+    {
+      "engine_id": "D",
+      "name": "Python 标准库 csv 逐条读取",
+      "default_config_id": "D_py3.13.5_csv",
+      "mode": "py_stream",
+      "capabilities": {
+        "quoted_fields": true,
+        "embedded_newline": true,
+        "embedded_comma_in_quotes": true,
+        "utf8_bom": true,
+        "preserves_raw_text": true
+      },
+      "declared_unsupported": []
+    },
+    {
+      "engine_id": "E",
+      "name": "pandas 全量读取（v2）",
+      "default_config_id": "E_pandas3.0.1_full_v2",
+      "mode": "pandas_full",
+      "capabilities": {
+        "quoted_fields": true,
+        "embedded_newline": true,
+        "embedded_comma_in_quotes": true,
+        "utf8_bom": true,
+        "preserves_raw_text": true
+      },
+      "declared_unsupported": []
+    },
+    {
+      "engine_id": "F",
+      "name": "pandas 分块读取（v2, c50000）",
+      "default_config_id": "F_pandas3.0.1_c50000_v2",
+      "mode": "pandas_chunk",
+      "capabilities": {
+        "quoted_fields": true,
+        "embedded_newline": true,
+        "embedded_comma_in_quotes": true,
+        "utf8_bom": true,
+        "preserves_raw_text": true
+      },
+      "declared_unsupported": []
+    }
+  ],
+  "availability": {
+    "A": {
+      "available": false,
+      "status": "unsupported",
+      "reason_code": "E_ENGINE_UNSUPPORTED",
+      "reason": "输入含引号字段、字段内逗号与跨行；A 仅支持普通无引号格式，禁止静默切换",
+      "first_offending_record_id": "rec_000002",
+      "first_offending_column_id": "col08"
+    },
+    "B": {
+      "available": true,
+      "status": "available",
+      "reason_code": null,
+      "reason": null
+    },
+    "C": {
+      "available": true,
+      "status": "available",
+      "reason_code": null,
+      "reason": null
+    },
+    "D": {
+      "available": true,
+      "status": "available",
+      "reason_code": null,
+      "reason": null
+    },
+    "E": {
+      "available": true,
+      "status": "available",
+      "reason_code": null,
+      "reason": null
+    },
+    "F": {
+      "available": true,
+      "status": "available",
+      "reason_code": null,
+      "reason": null
+    }
+  },
+  "default_input_note": "普通版 fixtures/acceptance/acceptance_plain.csv 上 A～F 全部 available；默认不自动切换引擎"
+}

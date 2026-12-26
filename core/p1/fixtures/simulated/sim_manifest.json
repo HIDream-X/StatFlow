@@ -1,0 +1,61 @@
+{
+  "schema_version": "statflow-v1",
+  "dataset_id": "ai_survey_500",
+  "file": "ai_survey_500.csv",
+  "file_size_bytes": 35600,
+  "file_sha256": "552e45d92bd47a3dcd80e8f49f99e00bb2220d185f56bc5a0a6e9e56546a19ca",
+  "rows": 500,
+  "columns": 9,
+  "column_names": [
+    "编号",
+    "年级",
+    "常用工具",
+    "使用频率",
+    "依赖程度",
+    "付费意愿",
+    "月付费金额",
+    "建议",
+    "作答时长秒"
+  ],
+  "generator": "tools/gen_sim_survey.py",
+  "seed": 20261221,
+  "dictionary": "ai_survey_dict.json",
+  "dictionary_sha256": "f93551d1d001a1d2f53c735d14433a6a5d99981902d5241bd08ed34838707279",
+  "expected": {
+    "rows": 500,
+    "columns": 9,
+    "leading_zero_ids_preserved": true,
+    "screening_rule_hits": {
+      "R_TIME_SHORT": 2,
+      "R_AMOUNT_NEG": 3,
+      "distinct_pending": 5
+    },
+    "screening_hit_ids_sample": [
+      "0001",
+      "0002",
+      "0088",
+      "0188",
+      "0288"
+    ],
+    "skip_rule": {
+      "rule_id": "SK_PAY_AMOUNT",
+      "met_rows": 57,
+      "violations": 0,
+      "expected_state_col07_when_met": "skipped"
+    },
+    "amount_value_states": {
+      "answered": 443,
+      "skipped": 57,
+      "missing": 0,
+      "zero_within_answered": 34
+    },
+    "special_suggestion_rows": {
+      "rec_000007": "html_tag_text",
+      "rec_000013": "quoted_text",
+      "rec_000021": "embedded_newline",
+      "rec_000033": "blank_text"
+    },
+    "note": "模拟数据仅用于功能/性能验证，不得推断真实市场；空白时长(2条)不触发阈值规则"
+  },
+  "regenerate_command": "python tools/gen_sim_survey.py --out fixtures/simulated/ai_survey_500.csv --dict fixtures/simulated/ai_survey_dict.json --manifest fixtures/simulated/sim_manifest.json"
+}

@@ -1,0 +1,400 @@
+{
+  "schema_version": "statflow-v1",
+  "operation": "preview",
+  "request_id": "p1_preview_bom_success",
+  "status": "ok",
+  "ok": true,
+  "result_kind": "preview",
+  "generated_at_utc": "2026-12-21T00:00:00Z",
+  "producer": {
+    "name": "statflow_ref.py",
+    "version": "reference-p1",
+    "role": "reference_not_product"
+  },
+  "request": {
+    "input": "fixtures/acceptance/acceptance_bom.csv",
+    "max_records": 20
+  },
+  "input": {
+    "file_sha256": "772f46a7dfe92f1a8930583d6ffab1f87b9e09e3ed76f225010c212ce40e6b06",
+    "size_bytes": 209,
+    "encoding": "utf-8",
+    "bom_present": true,
+    "line_ending_detected": "lf"
+  },
+  "header": {
+    "columns": [
+      {
+        "column_id": "col01",
+        "ordinal": 1,
+        "name": "编号"
+      },
+      {
+        "column_id": "col02",
+        "ordinal": 2,
+        "name": "时长秒"
+      },
+      {
+        "column_id": "col03",
+        "ordinal": 3,
+        "name": "金额"
+      },
+      {
+        "column_id": "col04",
+        "ordinal": 4,
+        "name": "常用工具"
+      },
+      {
+        "column_id": "col05",
+        "ordinal": 5,
+        "name": "T1"
+      },
+      {
+        "column_id": "col06",
+        "ordinal": 6,
+        "name": "T2"
+      },
+      {
+        "column_id": "col07",
+        "ordinal": 7,
+        "name": "T3"
+      },
+      {
+        "column_id": "col08",
+        "ordinal": 8,
+        "name": "备注"
+      }
+    ],
+    "column_count": 8,
+    "duplicate_names": [],
+    "empty_names": []
+  },
+  "scan_complete": true,
+  "data_record_count_total": 5,
+  "records_shown": 5,
+  "records": [
+    {
+      "record_id": "rec_000001",
+      "logical_index": 1,
+      "fields": [
+        {
+          "column_id": "col01",
+          "name": "编号",
+          "raw": "001",
+          "is_empty": false
+        },
+        {
+          "column_id": "col02",
+          "name": "时长秒",
+          "raw": "80",
+          "is_empty": false
+        },
+        {
+          "column_id": "col03",
+          "name": "金额",
+          "raw": "10",
+          "is_empty": false
+        },
+        {
+          "column_id": "col04",
+          "name": "常用工具",
+          "raw": "A|B",
+          "is_empty": false
+        },
+        {
+          "column_id": "col05",
+          "name": "T1",
+          "raw": "1",
+          "is_empty": false
+        },
+        {
+          "column_id": "col06",
+          "name": "T2",
+          "raw": "5",
+          "is_empty": false
+        },
+        {
+          "column_id": "col07",
+          "name": "T3",
+          "raw": "1",
+          "is_empty": false
+        },
+        {
+          "column_id": "col08",
+          "name": "备注",
+          "raw": "正常",
+          "is_empty": false
+        }
+      ]
+    },
+    {
+      "record_id": "rec_000002",
+      "logical_index": 2,
+      "fields": [
+        {
+          "column_id": "col01",
+          "name": "编号",
+          "raw": "002",
+          "is_empty": false
+        },
+        {
+          "column_id": "col02",
+          "name": "时长秒",
+          "raw": "70",
+          "is_empty": false
+        },
+        {
+          "column_id": "col03",
+          "name": "金额",
+          "raw": "20",
+          "is_empty": false
+        },
+        {
+          "column_id": "col04",
+          "name": "常用工具",
+          "raw": "A",
+          "is_empty": false
+        },
+        {
+          "column_id": "col05",
+          "name": "T1",
+          "raw": "2",
+          "is_empty": false
+        },
+        {
+          "column_id": "col06",
+          "name": "T2",
+          "raw": "4",
+          "is_empty": false
+        },
+        {
+          "column_id": "col07",
+          "name": "T3",
+          "raw": "2",
+          "is_empty": false
+        },
+        {
+          "column_id": "col08",
+          "name": "备注",
+          "raw": "含,逗号",
+          "is_empty": false
+        }
+      ]
+    },
+    {
+      "record_id": "rec_000003",
+      "logical_index": 3,
+      "fields": [
+        {
+          "column_id": "col01",
+          "name": "编号",
+          "raw": "003",
+          "is_empty": false
+        },
+        {
+          "column_id": "col02",
+          "name": "时长秒",
+          "raw": "95",
+          "is_empty": false
+        },
+        {
+          "column_id": "col03",
+          "name": "金额",
+          "raw": "30",
+          "is_empty": false
+        },
+        {
+          "column_id": "col04",
+          "name": "常用工具",
+          "raw": "B",
+          "is_empty": false
+        },
+        {
+          "column_id": "col05",
+          "name": "T1",
+          "raw": "3",
+          "is_empty": false
+        },
+        {
+          "column_id": "col06",
+          "name": "T2",
+          "raw": "3",
+          "is_empty": false
+        },
+        {
+          "column_id": "col07",
+          "name": "T3",
+          "raw": "3",
+          "is_empty": false
+        },
+        {
+          "column_id": "col08",
+          "name": "备注",
+          "raw": "跨行\n回答",
+          "is_empty": false
+        }
+      ]
+    },
+    {
+      "record_id": "rec_000004",
+      "logical_index": 4,
+      "fields": [
+        {
+          "column_id": "col01",
+          "name": "编号",
+          "raw": "004",
+          "is_empty": false
+        },
+        {
+          "column_id": "col02",
+          "name": "时长秒",
+          "raw": "60",
+          "is_empty": false
+        },
+        {
+          "column_id": "col03",
+          "name": "金额",
+          "raw": "40",
+          "is_empty": false
+        },
+        {
+          "column_id": "col04",
+          "name": "常用工具",
+          "raw": "",
+          "is_empty": true
+        },
+        {
+          "column_id": "col05",
+          "name": "T1",
+          "raw": "4",
+          "is_empty": false
+        },
+        {
+          "column_id": "col06",
+          "name": "T2",
+          "raw": "2",
+          "is_empty": false
+        },
+        {
+          "column_id": "col07",
+          "name": "T3",
+          "raw": "4",
+          "is_empty": false
+        },
+        {
+          "column_id": "col08",
+          "name": "备注",
+          "raw": "他说\"好\"",
+          "is_empty": false
+        }
+      ]
+    },
+    {
+      "record_id": "rec_000005",
+      "logical_index": 5,
+      "fields": [
+        {
+          "column_id": "col01",
+          "name": "编号",
+          "raw": "005",
+          "is_empty": false
+        },
+        {
+          "column_id": "col02",
+          "name": "时长秒",
+          "raw": "12",
+          "is_empty": false
+        },
+        {
+          "column_id": "col03",
+          "name": "金额",
+          "raw": "-1",
+          "is_empty": false
+        },
+        {
+          "column_id": "col04",
+          "name": "常用工具",
+          "raw": "A",
+          "is_empty": false
+        },
+        {
+          "column_id": "col05",
+          "name": "T1",
+          "raw": "5",
+          "is_empty": false
+        },
+        {
+          "column_id": "col06",
+          "name": "T2",
+          "raw": "1",
+          "is_empty": false
+        },
+        {
+          "column_id": "col07",
+          "name": "T3",
+          "raw": "5",
+          "is_empty": false
+        },
+        {
+          "column_id": "col08",
+          "name": "备注",
+          "raw": "待复核",
+          "is_empty": false
+        }
+      ]
+    }
+  ],
+  "type_hints": {
+    "col01": {
+      "suggested": "code_text_preserve_leading_zeros",
+      "reason": "存在带前导零的数字文本，必须按文本保留",
+      "observed_non_empty": 5,
+      "distinct_non_empty": 5
+    },
+    "col02": {
+      "suggested": "numeric_integer_text",
+      "reason": "全部非空值为十进制整数文本",
+      "observed_non_empty": 5,
+      "distinct_non_empty": 5
+    },
+    "col03": {
+      "suggested": "numeric_integer_text",
+      "reason": "全部非空值为十进制整数文本",
+      "observed_non_empty": 5,
+      "distinct_non_empty": 5
+    },
+    "col04": {
+      "suggested": "multi_select_text_hint",
+      "reason": "存在以 | 分隔的多值文本，多选分隔符需字典确认",
+      "observed_non_empty": 4,
+      "distinct_non_empty": 3
+    },
+    "col05": {
+      "suggested": "ordinal_1_5_hint",
+      "reason": "取值仅在 1..5，可能是量表题；不得未经确认求均值",
+      "observed_non_empty": 5,
+      "distinct_non_empty": 5
+    },
+    "col06": {
+      "suggested": "ordinal_1_5_hint",
+      "reason": "取值仅在 1..5，可能是量表题；不得未经确认求均值",
+      "observed_non_empty": 5,
+      "distinct_non_empty": 5
+    },
+    "col07": {
+      "suggested": "ordinal_1_5_hint",
+      "reason": "取值仅在 1..5，可能是量表题；不得未经确认求均值",
+      "observed_non_empty": 5,
+      "distinct_non_empty": 5
+    },
+    "col08": {
+      "suggested": "text_hint",
+      "reason": "自由文本或混合格式",
+      "observed_non_empty": 5,
+      "distinct_non_empty": 5
+    }
+  },
+  "type_hint_policy": "hint_only_requires_confirmation",
+  "warnings": [],
+  "error": null
+}

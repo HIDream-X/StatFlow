@@ -1,0 +1,18 @@
+{
+  "schema_version": "statflow-v1",
+  "dictionary_version": "test-alpha-reverse-v1",
+  "source": {"csv": "alpha_missing_item.csv", "encoding": "utf-8", "bom": "auto"},
+  "record_id_column": "col01",
+  "columns": [
+    {"column_id": "col01", "ordinal": 1, "name": "编号", "label": "编号", "type": "id_text", "role": "record_id", "preserve_leading_zeros": true, "missing_tokens": []},
+    {"column_id": "col02", "ordinal": 2, "name": "T1", "label": "题1", "type": "ordinal", "scale": [1, 2, 3, 4, 5], "reverse_scored": false, "missing_tokens": [""]},
+    {"column_id": "col03", "ordinal": 3, "name": "T2", "label": "题2（反向）", "type": "ordinal", "scale": [1, 2, 3, 4, 5], "reverse_scored": true, "reverse_formula": "6 - raw", "missing_tokens": [""]},
+    {"column_id": "col04", "ordinal": 4, "name": "T3", "label": "题3", "type": "ordinal", "scale": [1, 2, 3, 4, 5], "reverse_scored": false, "missing_tokens": [""]}
+  ],
+  "missing": {"blank_is_missing": true, "tokens": [""]},
+  "value_states": ["answered", "missing", "skipped", "not_selected"],
+  "skip_rules": [],
+  "screening_rules": [],
+  "reliability": {"scale_id": "test_scale_reverse", "label": "测试三题量表（T2 反向）", "item_column_ids": ["col02", "col03", "col04"], "reverse_item_column_ids": ["col03"], "sample_rule": "complete_case", "complete_case_required": true},
+  "analysis_defaults": {"excluded_record_policy": "manual_review_required", "significance_alpha": 0.05, "quantile_method": "type7_linear", "variance": "sample_n_minus_1"}
+}

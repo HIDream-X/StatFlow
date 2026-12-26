@@ -1,0 +1,15 @@
+{
+  "schema_version": "statflow-v1",
+  "dictionary_version": "test-single-row-group-v1",
+  "source": {"csv": "single_row_group.csv", "encoding": "utf-8", "bom": "auto"},
+  "record_id_column": "col01",
+  "columns": [
+    {"column_id": "col01", "ordinal": 1, "name": "编号", "label": "编号", "type": "id_text", "role": "record_id", "preserve_leading_zeros": true, "missing_tokens": []},
+    {"column_id": "col02", "ordinal": 2, "name": "分组", "label": "分组（仅一个类别）", "type": "single_choice", "options": ["X"], "missing_tokens": [""]},
+    {"column_id": "col03", "ordinal": 3, "name": "付费意愿", "label": "付费意愿", "type": "single_choice", "options": ["愿意", "不愿意"], "missing_tokens": [""]}
+  ],
+  "missing": {"blank_is_missing": true, "tokens": [""]},
+  "skip_rules": [],
+  "screening_rules": [],
+  "analysis_defaults": {"significance_alpha": 0.05, "quantile_method": "type7_linear", "variance": "sample_n_minus_1"}
+}

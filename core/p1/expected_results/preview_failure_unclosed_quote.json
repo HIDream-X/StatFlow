@@ -1,0 +1,32 @@
+{
+  "schema_version": "statflow-v1",
+  "operation": "preview",
+  "request_id": "p1_preview_failure_unclosed_quote",
+  "status": "failed",
+  "ok": false,
+  "result_kind": "preview",
+  "generated_at_utc": "2026-12-21T00:00:00Z",
+  "producer": {
+    "name": "statflow_ref.py",
+    "version": "reference-p1",
+    "role": "reference_not_product"
+  },
+  "request": {
+    "input": "fixtures/invalid/unclosed_quote.csv",
+    "max_records": 20
+  },
+  "warnings": [],
+  "error": {
+    "code": "E_UNCLOSED_QUOTE",
+    "message": "未闭合的引号：字段在文件结束前没有闭合",
+    "details": {
+      "reason": "EOF inside quoted field",
+      "line": 3,
+      "record_id": "rec_000002",
+      "logical_record_number": 3,
+      "column_index": 2,
+      "column_id": "col02"
+    },
+    "hint": "检查输入 CSV 的引号转义（字段内双引号写成两个双引号）、换行与列数"
+  }
+}

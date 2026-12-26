@@ -1,0 +1,11 @@
+dataset_id,config_id,threads_requested,elapsed_median_ms,speedup_vs_B_sync,speedup_vs_C_par1_buf20m,parallel_efficiency_vs_C_par1
+plain_100mb_3000000_20261220,B_sync_csvparser_v5.10.1,1,768.565,,,
+plain_100mb_3000000_20261220,C_par1_buf20m_csvparser_v5.10.1,1,2203.218,0.3488,1.0000,1.0000
+plain_100mb_3000000_20261220,C_par2_buf20m_csvparser_v5.10.1,2,881.191,0.8722,2.5003,1.2501
+plain_100mb_3000000_20261220,C_par4_buf20m_csvparser_v5.10.1,4,928.879,0.8274,2.3719,0.5930
+plain_100mb_3000000_20261220,C_par8_buf20m_csvparser_v5.10.1,8,1050.848,0.7314,2.0966,0.2621
+plain_10mb_300000_20261220,B_sync_csvparser_v5.10.1,1,85.685,,,
+plain_10mb_300000_20261220,C_par1_buf20m_csvparser_v5.10.1,1,227.976,0.3759,1.0000,1.0000
+plain_10mb_300000_20261220,C_par2_buf20m_csvparser_v5.10.1,2,86.021,0.9961,2.6502,1.3251
+plain_10mb_300000_20261220,C_par4_buf20m_csvparser_v5.10.1,4,81.308,1.0538,2.8039,0.7010
+plain_10mb_300000_20261220,C_par8_buf20m_csvparser_v5.10.1,8,94.338,0.9083,2.4166,0.3021

@@ -1,4 +1,4 @@
-# 构建产物、个人数据与本地配置
+# ??????????????
 /build/
 /out/
 **/__pycache__/
@@ -27,7 +27,7 @@ app/dist/core/*
 app/tests/*.json
 app/tests/*.png
 app/tests/*.log
-# 仅保留编译依赖和许可证
+# ???????????
 third_party/csv-parser/*
 !third_party/csv-parser/CMakeLists.txt
 !third_party/csv-parser/LICENSE

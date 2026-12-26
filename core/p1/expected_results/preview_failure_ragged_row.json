@@ -1,0 +1,30 @@
+{
+  "schema_version": "statflow-v1",
+  "operation": "preview",
+  "request_id": "p1_preview_failure_ragged_row",
+  "status": "failed",
+  "ok": false,
+  "result_kind": "preview",
+  "generated_at_utc": "2026-12-21T00:00:00Z",
+  "producer": {
+    "name": "statflow_ref.py",
+    "version": "reference-p1",
+    "role": "reference_not_product"
+  },
+  "request": {
+    "input": "fixtures/invalid/ragged_row.csv",
+    "max_records": 20
+  },
+  "warnings": [],
+  "error": {
+    "code": "E_COLUMN_COUNT",
+    "message": "第 2 条逻辑记录列数异常：期望 3，实际 2",
+    "details": {
+      "record_id": "rec_000002",
+      "logical_record_number": 3,
+      "expected_columns": 3,
+      "actual_columns": 2
+    },
+    "hint": "检查输入 CSV 的引号转义（字段内双引号写成两个双引号）、换行与列数"
+  }
+}

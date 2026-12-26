@@ -1,0 +1,61 @@
+{
+  "schema_version": "statflow-v1",
+  "dictionary_version": "chi-square-dict-v1",
+  "source": {
+    "csv": "chi_square_100.csv",
+    "encoding": "utf-8",
+    "bom": "auto"
+  },
+  "record_id_column": "col01",
+  "columns": [
+    {
+      "column_id": "col01",
+      "ordinal": 1,
+      "name": "编号",
+      "label": "编号",
+      "type": "id_text",
+      "role": "record_id",
+      "preserve_leading_zeros": true,
+      "missing_tokens": []
+    },
+    {
+      "column_id": "col02",
+      "ordinal": 2,
+      "name": "分组",
+      "label": "分组",
+      "type": "single_choice",
+      "options": [
+        "X",
+        "Y"
+      ],
+      "missing_tokens": [
+        ""
+      ]
+    },
+    {
+      "column_id": "col03",
+      "ordinal": 3,
+      "name": "付费意愿",
+      "label": "付费意愿",
+      "type": "single_choice",
+      "options": [
+        "愿意",
+        "不愿意"
+      ],
+      "missing_tokens": [
+        ""
+      ]
+    }
+  ],
+  "missing": {
+    "blank_is_missing": true,
+    "tokens": [
+      ""
+    ]
+  },
+  "skip_rules": [],
+  "screening_rules": [],
+  "analysis_defaults": {
+    "significance_alpha": 0.05
+  }
+}

@@ -1,0 +1,7 @@
+id,name,region,amount,note
+1,An,YN,12,"line one
+line two"
+2,Bo,YN,-2,"line a
+line b"
+3,Chen,YN,5,"x
+y"

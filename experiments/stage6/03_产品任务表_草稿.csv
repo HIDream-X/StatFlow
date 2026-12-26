@@ -1,0 +1,9 @@
+﻿dataset_id,distribution,rows,default_C_median_ms,recommended_path_median_ms,manual_B_median_ms,recommend_cmd_median_ms,fastest_qualified_engine,fastest_qualified_median_ms,recommended_extra_ms,recommended_vs_fastest_ratio,B_vs_C_pct,ws_peak_MB_C,ws_peak_MB_F,ws_peak_MB_B,checksum_equal,source
+survey_main_500,main,500,56.2,2230.1,66.0,48.8,C,56.2,2173.9,39.69,17.4,11.1758,76.3555,10.8047,True,"P4_问卷端到端验证.zip:formal/comparisons.json + formal/summary.json (R=5 formal, 8 datasets)"
+survey_main_1000,main,1000,61.7,2037.3,61.4,41.8,B,61.4,1975.9,33.19,-0.4,11.7031,77.3125,13.582,True,"P4_问卷端到端验证.zip:formal/comparisons.json + formal/summary.json (R=5 formal, 8 datasets)"
+survey_main_5000,main,5000,166.7,2206.6,187.1,49.7,C,166.7,2039.9,13.23,12.2,33.2188,80.1055,32.7773,True,"P4_问卷端到端验证.zip:formal/comparisons.json + formal/summary.json (R=5 formal, 8 datasets)"
+survey_main_10000,main,10000,371.4,2405.2,375.5,46.0,C,371.4,2033.8,6.48,1.1,59.6562,82.5234,55.7734,True,"P4_问卷端到端验证.zip:formal/comparisons.json + formal/summary.json (R=5 formal, 8 datasets)"
+survey_validation_500,validation,500,54.8,2111.5,56.6,44.4,C,54.8,2056.7,38.53,3.2,11.2383,76.332,10.8086,True,"P4_问卷端到端验证.zip:formal/comparisons.json + formal/summary.json (R=5 formal, 8 datasets)"
+survey_validation_1000,validation,1000,66.0,2105.7,61.6,43.6,B,61.6,2044.1,34.2,-6.7,14.1953,76.7852,12.8672,True,"P4_问卷端到端验证.zip:formal/comparisons.json + formal/summary.json (R=5 formal, 8 datasets)"
+survey_validation_5000,validation,5000,162.6,2276.9,172.2,47.4,C,162.6,2114.2,14.0,5.9,34.7227,80.0625,33.1719,True,"P4_问卷端到端验证.zip:formal/comparisons.json + formal/summary.json (R=5 formal, 8 datasets)"
+survey_validation_10000,validation,10000,376.6,2398.8,380.7,51.0,C,376.6,2022.1,6.37,1.1,57.9023,83.8398,56.6875,True,"P4_问卷端到端验证.zip:formal/comparisons.json + formal/summary.json (R=5 formal, 8 datasets)"

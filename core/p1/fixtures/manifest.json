@@ -1,0 +1,104 @@
+{
+  "schema_version": "statflow-v1",
+  "fixture_set": "p1-v1",
+  "generated_local": "2026-12-21",
+  "note": "P1 fixtures 仅用于接口验证与算法手算测试，不是真实调研数据；expected_analysis.json 为验收样例答案",
+  "files": {
+    "acceptance/acceptance.csv": {
+      "sha256": "6db96c56ec3426fc09fa18237ce5c07419cee3973db2a0f417eecb9a9448b0d8",
+      "bytes": 206
+    },
+    "acceptance/acceptance_bom.csv": {
+      "sha256": "772f46a7dfe92f1a8930583d6ffab1f87b9e09e3ed76f225010c212ce40e6b06",
+      "bytes": 209
+    },
+    "acceptance/acceptance_dict.json": {
+      "sha256": "921f4c9eba25cb48db9dde93686ae0c6f720c3069b5fa1af1304506ac54e6864",
+      "bytes": 3731
+    },
+    "acceptance/acceptance_plain.csv": {
+      "sha256": "100f6978b033f87cab9e56c7730a01fe6e5dac7e7b6d0166db2f3ba2dccc450e",
+      "bytes": 194
+    },
+    "acceptance/expected_analysis.json": {
+      "sha256": "f174faa1d82b7d5a83ec3c2cddb5208c9e283811c5549f3a291bc3b33fee6dd0",
+      "bytes": 12122
+    },
+    "boundaries/alpha_constant.csv": {
+      "sha256": "0a87569c199fd0865bc5d71efe4f1a6df7c38801bd4f9111a9577ba9bea8291b",
+      "bytes": 56
+    },
+    "boundaries/alpha_insufficient.csv": {
+      "sha256": "f298c7a5dd4a10e9672e9903799d9ed5e3f829ea0ec1ebb34f2f286b52b476c7",
+      "bytes": 26
+    },
+    "boundaries/alpha_missing_item.csv": {
+      "sha256": "ee0c6b5227f6c88820e8406d7f9e0e1cdbf6029520fcad72c31e670ad2f6f18a",
+      "bytes": 55
+    },
+    "boundaries/alpha_nonperfect.csv": {
+      "sha256": "51558824955906ff881e74990367bbcfc4fdb93866d800cff8809021534e0dd4",
+      "bytes": 56
+    },
+    "boundaries/alpha_one_item.csv": {
+      "sha256": "b0b55e3b84b4a4c955b0a3956cdaed645510b0e7dfe99c7ee2bb5057e8f43269",
+      "bytes": 34
+    },
+    "boundaries/chi_square_100.csv": {
+      "sha256": "8fef6385158353a106902b20ba21b9096ded33f1b26316c322c1f92b7fa9c511",
+      "bytes": 1477
+    },
+    "boundaries/chi_square_dict.json": {
+      "sha256": "d6ba6ca82a368296af1dc48aec278bbbe746f6d98e8324355ace59f3a576c2d1",
+      "bytes": 1146
+    },
+    "boundaries/chi_square_sparse.csv": {
+      "sha256": "e3ab4ea91a2cada4998e3fe34b8bfffecc82aba495a31a883296da48cf3a5b19",
+      "bytes": 335
+    },
+    "boundaries/chi_square_zero_margin.csv": {
+      "sha256": "0990747382e5d3f9611aad48f0ce508dd3bf93f801d3da4e98cb58a7ac488448",
+      "bytes": 737
+    },
+    "boundaries/duplicate_columns.csv": {
+      "sha256": "a01084bc7b5ebb41560556e38ec1ad9d481647fbd0958aff3d33ebbaa5ed1b7b",
+      "bytes": 57
+    },
+    "boundaries/html_label_case.csv": {
+      "sha256": "32744e3df53df1134d644b6283c5d71c7602a53f74b015315b1761e76669543e",
+      "bytes": 158
+    },
+    "boundaries/html_label_dict.json": {
+      "sha256": "e59d70c7fb270ab73dffb5e87678103c4982de049ba3019841b1b400b2c09210",
+      "bytes": 1458
+    },
+    "empty/header_only.csv": {
+      "sha256": "12c6d9651a2ff21405cb1a8b1df9f8fa2021a8171903a248e1eb00a52344c621",
+      "bytes": 21
+    },
+    "invalid/empty_file.csv": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "invalid/ragged_row.csv": {
+      "sha256": "dd526ab80f2acd5c4e685ff76376bbdefd6f1f26070954048c0fe919eb503b38",
+      "bytes": 63
+    },
+    "invalid/unclosed_quote.csv": {
+      "sha256": "d92058c5ec6d373298c794940d47249f903713bb36f88396d47793c94e0e38bb",
+      "bytes": 53
+    },
+    "simulated/ai_survey_500.csv": {
+      "sha256": "552e45d92bd47a3dcd80e8f49f99e00bb2220d185f56bc5a0a6e9e56546a19ca",
+      "bytes": 35600
+    },
+    "simulated/ai_survey_dict.json": {
+      "sha256": "f93551d1d001a1d2f53c735d14433a6a5d99981902d5241bd08ed34838707279",
+      "bytes": 4300
+    },
+    "simulated/sim_manifest.json": {
+      "sha256": "8b0ee5f12c8b156879f492c66245e5f3f2d7052a479ae229b6ad84fe4aa93c9c",
+      "bytes": 1741
+    }
+  }
+}

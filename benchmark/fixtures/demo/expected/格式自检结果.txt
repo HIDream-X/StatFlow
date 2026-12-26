@@ -1,0 +1,13 @@
+[PASS] manifest & dataset files: sha256/size/standard answer/content hash
+[PASS] negative CSV inputs verified: bad integer / unclosed quote / wrong column count
+[PASS] batch_plan.json schema/config_key/cases
+[PASS] environment.json required fields & platform/version pins
+[PASS] runs.jsonl: 27 records, fields/types/null rules/sample markers/config & file binding
+[PASS] checks.csv: header/linkage/null rules/full binding rows
+[PASS] summary.csv: 11 groups, counts/complete/quartiles/medians/throughput/peak/memory ratio recomputed (4 complete)
+[PASS] empty summary fixture: header only, zero rows -> no qualifying result
+[PASS] events.jsonl: required keys, enums, started/progress/finished/error sequences
+[PASS] negative fixtures: unknown schema_version plan/run ready for rejection tests (exit 5 expected)
+[PASS] isolation: all fixture runs/checks/summary are phase=sample, batch_id sample_*
+
+RESULT: PASS (1391 checks, 0 errors)

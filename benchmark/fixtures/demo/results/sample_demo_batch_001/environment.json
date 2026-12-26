@@ -1,0 +1,65 @@
+{
+  "schema_version": "csvbench-v1",
+  "environment_id": "sample_env_i5_1135g7_win11",
+  "sample_only": true,
+  "captured_at_utc": "2026-12-20T15:04:49Z",
+  "os": {
+    "name": "Windows 11",
+    "version": "10.0.22631",
+    "arch": "x64"
+  },
+  "cpu": {
+    "model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "physical_cores": 4,
+    "logical_processors": 8
+  },
+  "memory": {
+    "total_bytes": 16952647680
+  },
+  "power": {
+    "on_ac": true
+  },
+  "compiler": {
+    "family": "GCC (MinGW-w64)",
+    "version": "16.1.0",
+    "target": "x86_64-ucrt-posix-seh"
+  },
+  "build": {
+    "core_version": "0.1.0-protocol-sample",
+    "build_type": "Release",
+    "arch": "x64",
+    "cxx_standard": "c++17",
+    "cmake_version": "4.3.3",
+    "compiler_flags": "-O3 -DNDEBUG"
+  },
+  "python": {
+    "version": "3.13.5",
+    "implementation": "CPython"
+  },
+  "libraries": [
+    {
+      "name": "vincentlaucsb/csv-parser",
+      "version": "5.10.1",
+      "commit": "5749e7bc5fda8897dc3fdb2073aa25c2f1400217",
+      "license": "MIT",
+      "threading_enabled": true
+    },
+    {
+      "name": "pandas",
+      "version": "3.0.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.1",
+      "license": "BSD-3-Clause"
+    }
+  ],
+  "random_seed": 20261220,
+  "cache_policy": "warmup_then_repeated_reads",
+  "notes": [
+    "sample 示例：仅展示 environment.json 字段格式",
+    "环境值来自第 1 步只读检查；核心程序尚未构建，core_version 为图示占位",
+    "不是正式测量环境记录，不得用于正式批次或推荐"
+  ]
+}

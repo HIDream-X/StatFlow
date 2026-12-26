@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(stage1_check CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CSV_ENABLE_THREADS ON CACHE BOOL "" FORCE)
+add_subdirectory(../../third_party/csv-parser csv-parser-build)
+add_executable(mtest mtest.cpp)
+target_link_libraries(mtest PRIVATE csv psapi)

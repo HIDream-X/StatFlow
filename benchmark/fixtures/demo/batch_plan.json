@@ -1,0 +1,149 @@
+{
+  "schema_version": "csvbench-v1",
+  "batch_id": "sample_demo_batch_001",
+  "phase": "sample",
+  "sample_only": true,
+  "environment_id": "sample_env_i5_1135g7_win11",
+  "manifest_file": "data/manifest.json",
+  "runs_per_config": 5,
+  "warmup_per_config": 0,
+  "random_seed": 20261220,
+  "timeout_ms": 60000,
+  "datasets": [
+    {
+      "dataset_id": "sample_plain_simple"
+    },
+    {
+      "dataset_id": "sample_plain_special"
+    },
+    {
+      "dataset_id": "sample_header_only"
+    }
+  ],
+  "configs": [
+    {
+      "config_id": "A_native_v1",
+      "method": "A",
+      "mode": "native_stream",
+      "library": "csvbench-native",
+      "library_version": "core-0.1.0",
+      "threads_requested": 1,
+      "chunk_rows": null,
+      "fixed_params": {
+        "parser": "native_streaming"
+      },
+      "config_key": "A|native_stream|csvbench-native@core-0.1.0|t=1|c=na|p={\"parser\":\"native_streaming\"}"
+    },
+    {
+      "config_id": "B_sync_csvparser_v5.10.1",
+      "method": "B",
+      "mode": "sync",
+      "library": "vincentlaucsb/csv-parser",
+      "library_version": "5.10.1",
+      "threads_requested": 1,
+      "chunk_rows": null,
+      "fixed_params": {
+        "threading": false
+      },
+      "config_key": "B|sync|vincentlaucsb/csv-parser@5.10.1|t=1|c=na|p={\"threading\":false}"
+    },
+    {
+      "config_id": "C_par2_csvparser_v5.10.1",
+      "method": "C",
+      "mode": "parallel_fixed",
+      "library": "vincentlaucsb/csv-parser",
+      "library_version": "5.10.1",
+      "threads_requested": 2,
+      "chunk_rows": null,
+      "fixed_params": {
+        "speculative_parallel_min_bytes": 1,
+        "threading": true
+      },
+      "config_key": "C|parallel_fixed|vincentlaucsb/csv-parser@5.10.1|t=2|c=na|p={\"speculative_parallel_min_bytes\":1,\"threading\":true}"
+    },
+    {
+      "config_id": "D_py3.13.5_csv",
+      "method": "D",
+      "mode": "py_stream",
+      "library": "CPython-stdlib-csv",
+      "library_version": "3.13.5",
+      "threads_requested": 1,
+      "chunk_rows": null,
+      "fixed_params": {
+        "encoding": "utf-8",
+        "newline": ""
+      },
+      "config_key": "D|py_stream|CPython-stdlib-csv@3.13.5|t=1|c=na|p={\"encoding\":\"utf-8\",\"newline\":\"\"}"
+    },
+    {
+      "config_id": "E_pandas3.0.1_full",
+      "method": "E",
+      "mode": "pandas_full",
+      "library": "pandas",
+      "library_version": "3.0.1+numpy2.3.1+py3.13.5",
+      "threads_requested": null,
+      "chunk_rows": null,
+      "fixed_params": {
+        "engine": "c",
+        "keep_default_na": false,
+        "dtype": {
+          "amount": "int64",
+          "id": "int64",
+          "name": "string",
+          "note": "string",
+          "region": "string"
+        }
+      },
+      "config_key": "E|pandas_full|pandas@3.0.1+numpy2.3.1+py3.13.5|t=na|c=na|p={\"dtype\":{\"amount\":\"int64\",\"id\":\"int64\",\"name\":\"string\",\"note\":\"string\",\"region\":\"string\"},\"engine\":\"c\",\"keep_default_na\":false}"
+    },
+    {
+      "config_id": "F_pandas3.0.1_c2",
+      "method": "F",
+      "mode": "pandas_chunk",
+      "library": "pandas",
+      "library_version": "3.0.1+numpy2.3.1+py3.13.5",
+      "threads_requested": null,
+      "chunk_rows": 2,
+      "fixed_params": {
+        "chunksize": 2,
+        "engine": "c",
+        "keep_default_na": false,
+        "dtype": {
+          "amount": "int64",
+          "id": "int64",
+          "name": "string",
+          "note": "string",
+          "region": "string"
+        }
+      },
+      "config_key": "F|pandas_chunk|pandas@3.0.1+numpy2.3.1+py3.13.5|t=na|c=2|p={\"chunksize\":2,\"dtype\":{\"amount\":\"int64\",\"id\":\"int64\",\"name\":\"string\",\"note\":\"string\",\"region\":\"string\"},\"engine\":\"c\",\"keep_default_na\":false}"
+    }
+  ],
+  "cases": [
+    {
+      "dataset_id": "sample_plain_simple",
+      "config_ids": [
+        "A_native_v1",
+        "B_sync_csvparser_v5.10.1",
+        "D_py3.13.5_csv",
+        "E_pandas3.0.1_full",
+        "F_pandas3.0.1_c2"
+      ]
+    },
+    {
+      "dataset_id": "sample_plain_special",
+      "config_ids": [
+        "A_native_v1",
+        "B_sync_csvparser_v5.10.1",
+        "C_par2_csvparser_v5.10.1"
+      ]
+    },
+    {
+      "dataset_id": "sample_header_only",
+      "config_ids": [
+        "A_native_v1",
+        "E_pandas3.0.1_full"
+      ]
+    }
+  ]
+}

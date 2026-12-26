@@ -1,0 +1,49 @@
+/* The manual stays inside the standard dialog and has its own scroll regions. */
+#modal:has(#helpDesk){width:min(1020px,95vw);max-width:95vw;max-height:93vh;padding:0;overflow:hidden}
+#modal:has(#helpDesk)>.row{height:58px;padding:0 21px;border-bottom:1px solid var(--line)}
+#modal:has(#helpDesk)>.row h1{font-size:17px;letter-spacing:0}
+#modal:has(#helpDesk)>hr{display:none}
+#helpDesk{display:grid;grid-template-columns:218px minmax(0,1fr);height:min(680px,calc(91vh - 60px));text-align:left;line-height:1.75}
+#helpDesk .helpSide{display:flex;flex-direction:column;min-height:0;min-width:0;padding:17px 11px 12px;border-right:1px solid var(--line);background:#f7f9fc}
+#helpDesk #helpQuery{width:100%;font-size:14px;padding:8px 10px;background:#fff;border-radius:5px;flex:none}
+#helpDesk :focus-visible{outline:2px solid #3976c4;outline-offset:-2px}
+#helpChapters,#helpReading{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+#helpChapters{margin:13px 0;flex:1;min-height:0}
+#helpDesk .helpSide button{font-size:14px;border:0;background:transparent;display:flex;align-items:center;width:100%;gap:12px;text-align:left;border-radius:5px;padding:9px 10px;line-height:1.6;color:#334862}
+#helpDesk .helpSide button span{font-variant-numeric:tabular-nums;font-size:12px;color:#6a7d94}
+#helpDesk .helpSide button:hover{background:#ecf1f8}
+#helpDesk #helpChapters button[aria-current="page"]{color:#145bbb;background:#e4efff;font-weight:600}
+#helpDesk #helpChapters button[aria-current="page"] span{color:inherit}
+#helpDesk .helpSide .helpDownload{flex:none;color:#145bbb;font-size:13px;border-top:1px solid var(--line);padding-top:12px;border-radius:0}
+#helpReading{min-width:0;min-height:0;padding:24px clamp(20px,3vw,42px) 40px;color:#304159;overflow-wrap:anywhere;font-size:15px}
+#helpReading .helpLabel{font-size:13px;color:#566c88}
+#helpReading h2{margin:3px 0 8px;color:#152c49;font-size:23px;line-height:1.45}
+#helpReading .helpTask+h2{margin-top:30px}
+#helpReading h3{color:#172d49;margin:0 0 9px;font-size:17px;line-height:1.6;font-weight:600}
+#helpReading .helpTask{padding-top:16px}
+#helpReading .helpTask+.helpTask{margin-top:19px;border-top:1px solid var(--line)}
+#helpReading .helpIntro{color:#586b80;font-size:14px}
+#modal #helpReading p{margin:7px 0;line-height:1.85}
+#modal #helpReading ol,#modal #helpReading ul{margin:5px 0 0;padding-left:1.45em}
+#modal #helpReading li{padding:3px 0 3px 4px}
+#helpReading li::marker{color:#185fb8;font-weight:600}
+#helpReading strong{font-size:inherit;letter-spacing:normal;font-weight:650;color:#183e71}
+#helpReading code{color:#244870;font:0.92em Consolas,monospace;background:#f0f4f8;border:1px solid #e3e9ef;border-radius:4px;padding:1px 5px;white-space:nowrap}
+#helpReading blockquote{margin:14px 0 0;padding:10px 15px;background:#f0f6ff;border-left:3px solid #4784d1;color:#264b78;font-size:14px}
+#helpReading .helpTable{overflow:auto;margin:10px 0;border:1px solid var(--line);border-radius:5px}
+#helpReading table{white-space:normal;text-align:left;font-size:14px;min-width:410px}
+#helpReading td,#helpReading th{position:static;text-align:left;vertical-align:top;white-space:normal;padding:9px 12px;line-height:1.7}
+#helpReading th{color:#264770;background:#f1f5fa}
+#helpReading td:first-child{width:28%;font-weight:500}
+#helpReading tbody tr:last-child td{border-bottom:0}
+@media(max-width:720px){
+ #helpDesk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #helpDesk .helpSide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 12px;border:0;border-bottom:1px solid var(--line)}
+ #helpDesk .helpSide .helpDownload{border:0;padding:5px}
+ #helpChapters{display:flex;grid-column:1/-1;overflow-x:auto;margin:0;gap:4px}
+ #helpDesk #helpChapters button{flex:none;width:auto;white-space:nowrap;padding:5px 10px}
+ #helpDesk #helpChapters button span{display:none}
+ #helpReading{padding:15px 18px 25px;font-size:14px}
+ #helpReading h2{font-size:20px}
+ #helpReading h3{font-size:16px}
+}

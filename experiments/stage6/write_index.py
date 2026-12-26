@@ -1,0 +1,30 @@
+import csv
+from pathlib import Path
+
+rows = [
+ ["C01","1/4/5","CsvBench 旧正式批次 384 条记录（368 ok+valid；16 条 A 对 quoted/multiline 预期 unsupported），封存后未改","03_正式实验数据_v2.zip:docs + evidence/old/formal_verification.md; runs.jsonl SHA-256 0274f247…6f59d0","formal_20261221_a; env_2d774ad8286d","results/formal_20261221_a/runs.jsonl；checks.csv；summary.csv","待成员三复核单确认","旧正式仅历史与部分对照；旧 C 自动缓冲/E-F v1 不混比"],
+ ["C02","4/5","4 个补充正式批次共 484/484 ok+valid 且独立复算 PASS","03_正式实验数据_v2.zip:evidence/supp_formal_verification.md + manifest/manifest.json","supp_thread_20261221_b(80)、supp_stability_20261221_b(180, R=12)、supp_large_20261221_b(96)、supp_pandas_v2_20261221_b(128)；env_3f76ab4b581a","results/<batch_id>/runs.jsonl、checks.csv、dataset_checks.csv、summary.csv","待成员三复核单确认","补充批次与旧批次环境不同不拼接"],
+ ["C03","5","100 MB R=12：B 656.6 ms [643.5–671.5]、C_par2_buf20m 811.6 ms、A 1819.3 ms、D 5535.1 ms、E_v2 2326.7 ms、F_v2 3085.9 ms","03_正式实验数据_v2.zip:evidence/analysis/stability_formal_analysis.csv","supp_stability_20261221_b；plain_100mb_3000000_20261220","见 02_基准任务表_草稿（12 行）与 02_基准任务表_草稿_full.csv","待复核单确认","峰值最大 8.59/32.02/96.09/23.86/340.30/100.15 MB"],
+ ["C04","5","500 MB R=5：B 3358.0 ms、C_par2_buf20m 3499.9 ms、A 9201.0 ms、D 27340.1 ms、E_v2 12047.0 ms（峰值 1318.06 MB）、F_v2 16888.8 ms（峰值 100.17 MB）","03_正式实验数据_v2.zip:evidence/analysis/large_formal_analysis.csv","supp_large_20261221_b；plain_500mb_14000000_20261220","见 02_基准任务表_草稿；中断后 --resume 补齐见 supp_formal_verification.md §2.8","待复核单确认","200 MB 值在 full csv"],
+ ["C05","4/5","C 固定 20 MB 缓冲与线程证据：C_par1/2/4/8 额外 OS 线程峰值 1/3/5/9，分块数 0/10/22/44（100 MB），B 无额外线程","03_正式实验数据_v2.zip:evidence/analysis/thread_formal_analysis.csv + results/supp_thread_20261221_b/thread_evidence.jsonl","supp_thread_20261221_b；C_par*_buf20m_csvparser_v5.10.1","thread_formal_analysis.csv 10 行；100 MB 耗时 C_par1/2/4/8=2203.2/881.2/928.9/1050.8 ms","待复核单确认","线程请求/观测不等于速度收益；C 未超过 B"],
+ ["C06","4/5","E/F v2 去冗余表头预读后用于正式比较；旧 v1 仅历史","03_正式实验数据_v2.zip:evidence/analysis/pandas_v2_formal_analysis.csv；接口与数据使用说明_v1.2.md","supp_pandas_v2_20261221_b；E_pandas3.0.1_full_v2/F_pandas3.0.1_c50000_v2","16 行分析表；128 条记录","待复核单确认","旧 v1 配置不与 v2 混算"],
+ ["C07","3/4","P1 接口冻结：五项操作、18 键事件、退出码 0/2/3/4/5/6/7/8、schema statflow-v1；check_p1 273 checks 0 错误","P1_问卷接口与样例.zip:p1/docs/问卷接口规范_v1.md、tools/check_p1.py","接口修订 P1-2026-12-21","包 SHA-256 a56d1eee…6223","已验（5.6）","P1 golden expected_lt_5_cells=4 应为 3（O3），不改 P1，引用 3"],
+ ["C08","3/4/5","P2 统计核心 0.3.0-5.7c：analyze/export/recommend；5.7a 1031、5.7b 867、5.7c 2200 检查 0 错误；卡方 p 对 scipy 210 点最大相对误差 2.4e-14","P2_统计核心与证据.zip；statflow/evidence_5_7a/5_7b/5_7c","StatFlowCli.exe SHA-256 af719d5c…ba625；statflow-v1","evidence_5_7a/engine_audit.json；evidence_5_7b/analysis_audit.json；evidence_5_7c/export_recommend_audit.json","已验（组长侧）+成员三初步复核统计部分通过","成员三最终产品复核单待 P4 后定稿"],
+ ["C09","3","桌面端 P3 候选经真实鼠标点击：11 组 JSON + 7 组 HTML/封套与 CLI 归一化 0 差异；A 不支持清空；D/E/F 成功；C→E/换输入刷新；排除/撤销一致","P3_联调候选版.zip；statflow/evidence_5_8/；StatFlow阶段5.8_桌面端联调.md","P3 内嵌 StatFlowCli af719d5c…；StatFlow.exe 8e5a5166…","evidence_5_8/gui_vs_cli_compare.json；evidence_table.csv 14 行；7 会话","已验（5.8）；最终发布版待 06","已知 O1/O2/O4/O5/O6；报告仅供 06 修复参考"],
+ ["C10","2/3","P3 已知问题 O1 文档 export 参数笔误、O2 A 不支持时横幅英文事件文案、O4 复核日志 LF/CRLF 字节敏感、O5 20 s 超时、O6 仅两内置输入","StatFlow阶段5.8_桌面端联调.md；statflow/docs/桌面端联调与集成说明.md；analysis schema","未改核心；P3 候选版不变","evidence_5_8/README.md；O3 见 5.7b","待 06 修复回归确认","O4 已补入 schema 文档"],
+ ["C11","4/5","5.9 正式 8 数据集×3 路径×5 轮全成功；首轮 170 项独立复算共 4,080 项 0 错误；其余 96 轮归一化哈希全等；三路径结果全等；4 预算探针通过","P4_问卷端到端验证.zip:formal/verification.json、raw_runs.jsonl、result_hashes.csv","StatFlowCli 0.3.0-5.7c；main/validation 500/1000/5000/10000","formal/raw_runs.jsonl run_kind=formal 120 行；verification.json all_pass=true","已验（P4 复开 PASS）；待成员三产品复核单确认","输入/字典/复核日志哈希见 formal/phase_meta.json"],
+ ["C12","5","默认 C 中位数 56.2/61.7/166.7/371.4 ms（主 500/1000/5000/10000）；验证分布 54.8/66.0/162.6/376.6 ms","P4_问卷端到端验证.zip:formal/summary.json、formal/tables/timing_paths.md","default_direct；引擎 C；R=5","formal/raw_runs.jsonl path=default_direct；formal/tables/raw_formal_runs.csv","待复核单确认","首个可用结果；不含导出"],
+ ["C13","5","试读推荐后执行 F 中位数 2230.1/2037.3/2206.6/2405.2 ms（主），2111.5/2105.7/2276.9/2398.8 ms（验证）；recommend 本身 41.8–51.0 ms","P4_问卷端到端验证.zip:formal/summary.json、formal/raw_runs.jsonl","recommend_then_execute；unknown_survey_estimate_only→F_pandas3.0.1_c50000_v2；R=5","formal/raw_runs.jsonl path=recommend_then_execute；formal/tables/timing_paths.md","待复核单确认","路径耗时含 recommend+analyze 一次计时；非正式推荐"],
+ ["C14","5","推荐路径相对最快合格对照额外 +1,975.9 至 +2,173.9 ms（6.37–39.69×）；最快合格 C 6/8、B 2/8（1000 行两处）；手选 B 相对 C −6.7% 至 +17.4%","P4_问卷端到端验证.zip:formal/comparisons.json、formal/tables/comparisons.md","最快合格=每组实测 min(默认C,手选B)","formal/comparisons.json 8 行","待复核单确认","预跑 R=3 的 B 全胜在正式 R=5 未复现，按负结果保留"],
+ ["C15","5","工作集峰值（整链同时和、排除 conhost）：推荐 F 76.3–83.8 MB；C/B 10.8–59.7 MB；含 conhost 另报约 87–95 MB；采样约 10 ms/tick 为下界","P4_问卷端到端验证.zip:formal/memory_probes.jsonl、formal/tables/memory_summary.md","独立探针（预热1+正式2），不入计时","formal/memory_summary.csv 24 行；per_pid 峰值不相加","P4 已验；待复核单确认","短运行 4–7 ticks"],
+ ["C16","5","导出另记中位数 55.4–371.1 ms，192 次导出全成功；预算探针 1 MB 全 excluded/no_candidate exit0、80 MB 2 排除推荐 B 90.077、200 MB 全合格推荐 B 93.615、未知问卷只给 F 建议","P4_问卷端到端验证.zip:formal/summary.json、budget_probes.json、tables/export 与 budget_probes","export --format html；快照 plain_10mb_300000_20261220；未知问卷 budget 1MB","formal/budget_probes.json；formal/tables/budget_probes.md；raw_runs export_ok","待复核单确认","快照探针非问卷计时/内存"],
+ ["C17","3/6","最终发布界面、O1/O2 修复回归、最终版本哈希、运行说明与许可清单","成员四 06_可视化平台_v2.zip","待收","待收","缺件","不得用 P3 候选版替代"],
+ ["C18","4/5/6","基准与产品表的最终复核通过范围、差异/建议、允许引用与禁止比较配置","成员三 复核单.md（CsvBench）与 产品复核单.md（P4）","待收","待收","缺件","已有 2026-12-22 初步统计复核仅覆盖 P1/P2 统计"],
+ ["C19","6","P3 界面缺陷与回归闭环（支撑 06 与遗留缺陷章）","成员五 缺陷清单.md / P3 回归结果","待收","待收","缺件","现有旧版为 P2 核心反馈/04_v2 反馈，非 P3 最终"],
+]
+out = Path(r"D:\StatFlow\work\stage6\04_结论证据索引_草稿.csv")
+with open(out, "w", encoding="utf-8-sig", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["id", "chapter", "claim", "evidence_source", "batch_version_config", "record_locator", "review_status", "notes"])
+    w.writerows(rows)
+print("written", len(rows), "rows")
